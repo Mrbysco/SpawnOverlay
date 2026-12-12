@@ -70,7 +70,7 @@ public class SpawnOverlay {
 					for (Map.Entry<Structure, LongSet> entry : structures.entrySet()) {
 						Structure structure = entry.getKey();
 						StructureStart start = serverLevel.structureManager().getStructureWithPieceAt(checkedPos, holder -> holder.value() == structure);
-						if (start != StructureStart.INVALID_START && start.getBoundingBox().inflatedBy(15).isInside(playerPos)) {
+						if (start != null && start.getBoundingBox().inflatedBy(15).isInside(playerPos)) {
 							foundStructure = level.registryAccess().lookupOrThrow(Registries.STRUCTURE).getResourceKey(structure).orElse(null);
 							List<BoundingBox> boxes = new ArrayList<>();
 							start.getPieces().forEach(piece -> boxes.add(piece.getBoundingBox()));

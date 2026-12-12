@@ -13,8 +13,10 @@ import com.mrbysco.spawnoverlay.overlay.OverlayPoller;
 import com.mrbysco.spawnoverlay.render.OptimizerRenderer;
 import com.mrbysco.spawnoverlay.render.OverlayRenderer;
 import com.mrbysco.spawnoverlay.structure.StructureData;
-import fuzs.forgeconfigapiport.fabric.api.v5.ConfigRegistry;
-import fuzs.forgeconfigapiport.fabric.api.v5.ModConfigEvents;
+import fuzs.forgeconfigapiport.fabric.api.v6.ConfigRegistry;
+import fuzs.forgeconfigapiport.fabric.api.v6.ModConfigEvents;
+import fuzs.forgeconfigapiport.fabric.api.v6.client.ConfigScreenFactoryRegistry;
+import fuzs.forgeconfigapiport.fabric.fml.config.ModConfig;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
@@ -23,7 +25,6 @@ import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.fml.config.ModConfig;
 
 public class SpawnOverlayClient implements ClientModInitializer {
 	@Override
@@ -31,6 +32,7 @@ public class SpawnOverlayClient implements ClientModInitializer {
 		ConfigRegistry.INSTANCE.register(Reference.MOD_ID, ModConfig.Type.CLIENT, OverlayConfig.clientSpec);
 		ModConfigEvents.loading(Reference.MOD_ID).register(this::onLoadConfig);
 		ModConfigEvents.reloading(Reference.MOD_ID).register(this::onLoadConfig);
+		ConfigScreenFactoryRegistry.INSTANCE.register(Reference.MOD_ID);
 
 		ClientLifecycleEvents.CLIENT_STARTED.register(client -> {
 			setup();

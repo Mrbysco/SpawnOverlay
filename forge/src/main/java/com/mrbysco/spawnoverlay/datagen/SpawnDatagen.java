@@ -1,7 +1,6 @@
 package com.mrbysco.spawnoverlay.datagen;
 
 import com.mrbysco.spawnoverlay.Reference;
-import net.minecraft.data.DataGenerator;
 import net.minecraft.data.PackOutput;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -14,16 +13,13 @@ import org.jspecify.annotations.Nullable;
 public class SpawnDatagen {
 	@SubscribeEvent
 	public static void gatherData(GatherDataEvent.Client event) {
-		DataGenerator generator = event.getGenerator();
-		PackOutput packOutput = generator.getPackOutput();
-
-		generator.addProvider(true, new SpawnLanguageProvider(packOutput));
+		event.addProvider(SpawnLanguageProvider::new);
 	}
 
 	public static class SpawnLanguageProvider extends LanguageProvider {
 
 		public SpawnLanguageProvider(PackOutput output) {
-			super(output, Reference.MOD_ID, "en_us");
+			super(output, "en_us");
 		}
 
 		@Override

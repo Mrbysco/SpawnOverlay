@@ -6,7 +6,6 @@ import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
-import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.levelgen.structure.Structure;
@@ -23,7 +22,7 @@ public record SetKnownStructurePayload(Optional<ResourceKey<Structure>> structur
 			SetKnownStructurePayload::boxes,
 			SetKnownStructurePayload::new
 	);
-	public static final Type<SetKnownStructurePayload> ID = new Type<>(Identifier.fromNamespaceAndPath(Reference.MOD_ID, "set_known_structure"));
+	public static final Type<SetKnownStructurePayload> ID = new Type<>(Reference.modLoc("set_known_structure"));
 
 	@Override
 	public Type<? extends CustomPacketPayload> type() {
