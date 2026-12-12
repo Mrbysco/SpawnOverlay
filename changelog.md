@@ -1,1 +1,1 @@
-* Fix issue causing crash upon closing the game
+* Update to 26.4
